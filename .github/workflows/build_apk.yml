@@ -16,7 +16,7 @@ jobs:
 
       - name: Run Buildozer in Docker
         run: |
-          docker run --rm -e HOME=/home/user -v "${{ github.workspace }}:/home/user/hostcwd" -w /home/user/hostcwd kivy/buildozer:latest sh -c "mkdir -p /home/user/.android/licenses && printf '%s\n' '24333f8a63b6825ea9c5514f83c2829b004d1fee' '84831b9409646a918e30573bab4c9c91346d8abd' 'd56f5187479451eabf01fb78af6dfcb131a6481e' > /home/user/.android/licenses/android-sdk-license && printf '%s\n' '8933bad161af4178b1185d1a37fbf41ea5269c55' > /home/user/.android/licenses/android-sdk-preview-license && buildozer -v android debug"
+          docker run --rm -e HOME=/home/user -v "${{ github.workspace }}:/home/user/hostcwd" -w /home/user/hostcwd --entrypoint /bin/sh kivy/buildozer:latest -c "mkdir -p /home/user/.android/licenses && printf '%s\n' '24333f8a63b6825ea9c5514f83c2829b004d1fee' '84831b9409646a918e30573bab4c9c91346d8abd' 'd56f5187479451eabf01fb78af6dfcb131a6481e' > /home/user/.android/licenses/android-sdk-license && printf '%s\n' '8933bad161af4178b1185d1a37fbf41ea5269c55' > /home/user/.android/licenses/android-sdk-preview-license && buildozer -v android debug"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
