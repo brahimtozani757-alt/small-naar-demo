@@ -11,6 +11,9 @@ package.domain = org.example
 # (list) Source files to include (comma separated)
 source.include_exts = py, mp3
 
+# (str) Source directory to include in the build
+source.dir = .
+
 # (str) Application requirements
 requirements = python3,kivy
 
