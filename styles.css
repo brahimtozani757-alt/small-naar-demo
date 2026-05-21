@@ -1,0 +1,236 @@
+:root {
+  color-scheme: light;
+  --bg: #e8f4ff;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-strong: #ffffff;
+  --border: rgba(84, 149, 255, 0.32);
+  --text: #0e296e;
+  --muted: #5d79a8;
+  --accent: #80b9ff;
+  --accent-strong: #3b82f6;
+  --shadow: 0 24px 60px rgba(17, 92, 186, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #d6ecff 0%, #e8f4ff 45%, #f7fbff 100%);
+  color: var(--text);
+}
+
+body {
+  padding: 24px;
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.top-bar p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.primary-button,
+.secondary-button,
+.note-button {
+  border: none;
+  border-radius: 16px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #60a5ff 0%, #3b82f6 100%);
+  color: white;
+  padding: 14px 22px;
+  font-size: 1rem;
+  box-shadow: 0 18px 30px rgba(59, 130, 246, 0.2);
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.note-button:hover {
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  background: #ffffff;
+  color: var(--accent-strong);
+  padding: 12px 18px;
+  border: 1px solid rgba(59, 130, 246, 0.16);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1.85fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.panel {
+  border-radius: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.panel-info {
+  display: flex;
+  align-items: stretch;
+}
+
+.panel-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+}
+
+.panel-card p,
+.panel-card span,
+.instructions p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.control-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.meter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.meter div {
+  background: rgba(255,255,255,0.9);
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(96, 165, 255, 0.22);
+}
+
+.meter span {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.meter strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 2rem;
+  color: var(--accent-strong);
+}
+
+.instructions {
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(238, 248, 255, 0.95);
+  border: 1px dashed rgba(96, 165, 255, 0.2);
+}
+
+.panel-game {
+  min-height: 500px;
+}
+
+.game-board {
+  position: relative;
+  height: 100%;
+  min-height: 500px;
+  border-radius: 30px;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(229,242,255,0.96) 100%);
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.note-zone {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: rgba(223,236,255,0.95);
+  border: 1px solid rgba(96, 165, 255, 0.25);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.55);
+}
+
+.hit-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 120px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, rgba(3, 82, 230, 0.8), transparent);
+}
+
+.note {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 1.75rem;
+  color: white;
+  box-shadow: 0 18px 30px rgba(59, 130, 246, 0.22);
+}
+
+.note[data-key="ArrowLeft"] { background: #7dd3fc; left: 10%; }
+.note[data-key="ArrowDown"] { background: #60a5fa; left: 35%; }
+.note[data-key="ArrowUp"] { background: #38bdf8; left: 60%; }
+.note[data-key="ArrowRight"] { background: #0ea5e9; left: 85%; transform: translateX(-100%); }
+
+.button-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.note-button {
+  min-height: 70px;
+  background: white;
+  color: var(--accent-strong);
+  font-size: 1.4rem;
+  border: 1px solid rgba(59, 130, 246, 0.16);
+}
+
+.note-button.active {
+  background: var(--accent-strong);
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}

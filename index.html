@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Light Blue FNF Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div>
+        <h1>PLAY</h1>
+        <p>Light blue demo rhythm game</p>
+      </div>
+      <button id="startButton" class="primary-button">Start Demo</button>
+    </header>
+
+    <main class="content-grid">
+      <section class="panel panel-info">
+        <div class="panel-card">
+          <h2>Song Demo</h2>
+          <p id="songName">No song loaded yet.</p>
+          <div class="control-row">
+            <button id="playPauseButton" class="secondary-button">Play</button>
+            <button id="resetButton" class="secondary-button">Reset</button>
+          </div>
+          <div class="meter">
+            <div>
+              <span>Score</span>
+              <strong id="scoreValue">0</strong>
+            </div>
+            <div>
+              <span>Combo</span>
+              <strong id="comboValue">0</strong>
+            </div>
+          </div>
+          <div class="instructions">
+            <p>Use arrow keys or buttons below to hit notes.</p>
+            <p>Replace <code>song.mp3</code> with your own song file in this folder.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-game">
+        <div class="game-board">
+          <div class="note-zone" id="noteZone"></div>
+          <div class="hit-line"></div>
+          <div class="button-row">
+            <button class="note-button" data-key="ArrowLeft">←</button>
+            <button class="note-button" data-key="ArrowDown">↓</button>
+            <button class="note-button" data-key="ArrowUp">↑</button>
+            <button class="note-button" data-key="ArrowRight">→</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <audio id="songAudio" src="song.mp3" preload="auto"></audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
